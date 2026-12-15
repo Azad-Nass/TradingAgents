@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trade Journal</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidepanel.css">
+</head>
+<body class="panel">
+  <header class="topbar">
+    <div class="brand"><span data-icon="logo"></span><span>ژورنال معاملات</span></div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="open-journal" title="باز کردن ژورنال کامل" aria-label="باز کردن ژورنال کامل"><span data-icon="book"></span></button>
+      <button type="button" class="icon-btn" id="open-options" title="تنظیمات" aria-label="تنظیمات"><span data-icon="gear"></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section class="view" id="view-home">
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="new-trade"><span data-icon="plus"></span><span id="new-trade-label">معامله جدید</span></button>
+      <p class="muted small center hint">چارت را در TradingView باز کنید و «معامله جدید» را بزنید.</p>
+
+      <div class="mini-stats" id="mini-stats"></div>
+
+      <div class="section-head">
+        <h2>آخرین معاملات</h2>
+        <button type="button" class="link-btn" id="see-all">همهٔ معاملات</button>
+      </div>
+      <ul class="recent-list" id="recent-list"></ul>
+    </section>
+
+    <!-- New trade form -->
+    <section class="view" id="view-form" hidden>
+      <div class="view-head">
+        <button type="button" class="icon-btn" id="form-back" title="بازگشت" aria-label="بازگشت"><span data-icon="back"></span></button>
+        <h1>معامله جدید</h1>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="form-clear">پاک کردن فرم</button>
+      </div>
+      <div id="form-host"></div>
+    </section>
+
+    <!-- Result + analysis -->
+    <section class="view" id="view-result" hidden>
+      <div class="view-head">
+        <button type="button" class="icon-btn" id="result-back" title="بازگشت" aria-label="بازگشت"><span data-icon="back"></span></button>
+        <h1>تحلیل معامله</h1>
+      </div>
+      <div class="trade-summary" id="result-summary"></div>
+      <div class="analysis" id="result-analysis"></div>
+    </section>
+  </main>
+
+  <footer class="sticky-actions" id="form-actions" hidden>
+    <label class="provider-select"><span>تحلیل با</span>
+      <select id="form-provider">
+        <option value="gemini">Gemini</option>
+        <option value="grok">Grok</option>
+      </select>
+    </label>
+    <span class="spacer"></span>
+    <button type="button" class="btn" id="save-only">ذخیره</button>
+    <button type="button" class="btn btn-primary" id="save-analyze"><span data-icon="sparkle"></span><span>ذخیره و تحلیل</span></button>
+  </footer>
+
+  <footer class="sticky-actions" id="result-actions" hidden>
+    <button type="button" class="btn" id="result-journal"><span data-icon="book"></span><span>در ژورنال</span></button>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-primary" id="result-new"><span data-icon="plus"></span><span>معامله جدید</span></button>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیمات — Trade Journal</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/options.css">
+</head>
+<body class="options">
+  <main class="wrap">
+    <header class="page-head">
+      <div class="brand"><span data-icon="logo"></span><h1>تنظیمات Trade Journal</h1></div>
+      <button type="button" class="btn btn-sm" id="open-journal"><span data-icon="book"></span><span>باز کردن ژورنال</span></button>
+    </header>
+
+    <form id="settings-form" autocomplete="off" novalidate>
+      <section class="card">
+        <h2>سرویس پیش‌فرض تحلیل</h2>
+        <p class="muted small">هنگام تحلیل هر معامله می‌توانید سرویس دیگر را هم انتخاب کنید.</p>
+        <div class="provider-cards">
+          <label class="provider-card">
+            <input type="radio" name="provider" value="gemini">
+            <span class="pc-body"><b>Google Gemini</b><span class="muted small">پیش‌فرض · پلن رایگان دارد</span></span>
+          </label>
+          <label class="provider-card">
+            <input type="radio" name="provider" value="grok">
+            <span class="pc-body"><b>xAI Grok</b><span class="muted small">پولی · نیاز به اعتبار در حساب xAI</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" data-provider="gemini">
+        <div class="card-title"><h2>Google Gemini</h2><span class="status" id="gemini-status"></span></div>
+        <label class="field"><span class="field-label">کلید API</span>
+          <span class="key-row">
+            <input type="password" id="geminiKey" dir="ltr" placeholder="AIza..." spellcheck="false">
+            <button type="button" class="icon-btn" data-toggle="geminiKey" title="نمایش/پنهان کردن کلید" aria-label="نمایش کلید"><span data-icon="eye"></span></button>
+          </span>
+        </label>
+        <p class="muted small">کلید رایگان را از <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> بگیرید.</p>
+        <label class="field"><span class="field-label">نام مدل</span>
+          <input id="geminiModel" dir="ltr" list="gemini-models" spellcheck="false">
+          <datalist id="gemini-models"></datalist>
+        </label>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" data-test="gemini"><span data-icon="check"></span><span>تست اتصال و دریافت فهرست مدل‌ها</span></button>
+        </div>
+        <div class="test-result" id="gemini-result" hidden></div>
+        <p class="note-privacy small">در پلن رایگان Gemini، گوگل ممکن است از داده‌های ارسالی (از جمله اسکرین‌شات) برای بهبود محصولاتش استفاده کند.</p>
+      </section>
+
+      <section class="card" data-provider="grok">
+        <div class="card-title"><h2>xAI Grok</h2><span class="status" id="grok-status"></span></div>
+        <label class="field"><span class="field-label">کلید API</span>
+          <span class="key-row">
+            <input type="password" id="grokKey" dir="ltr" placeholder="xai-..." spellcheck="false">
+            <button type="button" class="icon-btn" data-toggle="grokKey" title="نمایش/پنهان کردن کلید" aria-label="نمایش کلید"><span data-icon="eye"></span></button>
+          </span>
+        </label>
+        <p class="muted small">کلید را از <a href="https://console.x.ai" target="_blank" rel="noopener">کنسول xAI</a> بگیرید. مدل باید ورودی تصویر (vision) را پشتیبانی کند.</p>
+        <label class="field"><span class="field-label">نام مدل</span>
+          <input id="grokModel" dir="ltr" list="grok-models" spellcheck="false">
+          <datalist id="grok-models"></datalist>
+        </label>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" data-test="grok"><span data-icon="check"></span><span>تست اتصال و دریافت فهرست مدل‌ها</span></button>
+        </div>
+        <div class="test-result" id="grok-result" hidden></div>
+      </section>
+
+      <div class="save-bar">
+        <span class="muted small" id="save-state"></span>
+        <span class="spacer"></span>
+        <button type="submit" class="btn btn-primary" id="save">ذخیرهٔ تنظیمات</button>
+      </div>
+    </form>
+
+    <section class="card">
+      <h2>پشتیبان‌گیری</h2>
+      <p class="muted small">همهٔ معاملات (تصویر، اطلاعات فرم، تحلیل و سرویس استفاده‌شده) در یک فایل JSON ذخیره می‌شوند. کلیدهای API در فایل پشتیبان قرار نمی‌گیرند.</p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-sm" id="export"><span data-icon="download"></span><span>خروجی پشتیبان (JSON)</span></button>
+        <button type="button" class="btn btn-sm" id="import"><span data-icon="upload"></span><span>بازیابی از فایل</span></button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>حریم خصوصی</h2>
+      <p class="muted small">کلیدهای API فقط روی همین مرورگر (chrome.storage.local) ذخیره می‌شوند و همگام‌سازی نمی‌شوند. معاملات در IndexedDB همین مرورگر می‌مانند. فقط هنگام تحلیل، تصویر و اطلاعات همان معامله به سرویس انتخاب‌شده فرستاده می‌شود.</p>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

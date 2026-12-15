@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ژورنال معاملات — Trade Journal</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body class="journal">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span data-icon="logo"></span><span>ژورنال معاملات</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="export"><span data-icon="download"></span><span>خروجی پشتیبان (JSON)</span></button>
+        <button type="button" class="btn btn-sm" id="import"><span data-icon="upload"></span><span>بازیابی از فایل</span></button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button type="button" class="btn btn-sm btn-ghost" id="settings"><span data-icon="gear"></span><span>تنظیمات</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters" aria-label="فیلترها">
+      <label class="field"><span class="field-label">نماد</span><select id="f-symbol"></select></label>
+      <label class="field"><span class="field-label">نتیجه</span><select id="f-result"></select></label>
+      <label class="field"><span class="field-label">از تاریخ</span><input type="date" id="f-from" dir="ltr"></label>
+      <label class="field"><span class="field-label">تا تاریخ</span><input type="date" id="f-to" dir="ltr"></label>
+      <button type="button" class="btn btn-ghost btn-sm" id="f-reset">پاک کردن فیلترها</button>
+      <span class="spacer"></span>
+      <span class="filter-count" id="f-count" aria-live="polite"></span>
+    </section>
+
+    <section class="stat-tiles" id="stat-tiles" aria-label="آمار"></section>
+
+    <section class="insights">
+      <div class="card">
+        <div class="card-head"><h2>توزیع نتایج</h2></div>
+        <div id="results-body"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>پرتکرارترین اشتباه‌ها</h2><span class="muted small" id="mistakes-sub"></span></div>
+        <div id="mistakes-body"></div>
+      </div>
+    </section>
+
+    <section class="trades-section">
+      <div class="section-head"><h2>معاملات</h2></div>
+      <div class="trade-grid" id="trade-grid"></div>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detail"></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="نمایش بزرگ تصویر"><img alt="اسکرین‌شات معامله"></dialog>
+
+  <script type="module" src="journal.js"></script>
+</body>
+</html>
